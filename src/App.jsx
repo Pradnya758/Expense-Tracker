@@ -29,6 +29,11 @@ function App() {
       />
     </div>
   );
+  <h2>Total: ₹{totalAmount}</h2>
+  const totalAmount = expenses.reduce(
+  (total, expense) => total + Number(expense.amount),
+  0
+);
 }
 
 export default App;
