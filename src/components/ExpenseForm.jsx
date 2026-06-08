@@ -1,9 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function ExpenseForm({ addExpense }) {
+function ExpenseForm({
+  addExpense,
+  updateExpense,
+  expenses,
+  editingIndex,
+}) {
   const [expenseName, setExpenseName] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Food");
+
+  useEffect(() => {
+    if (editingIndex !== null) {
+      const expense = expenses[editingIndex];
+
+      setExpenseName(expense.name);
+      setAmount(expense.amount);
+      setCategory(expense.category);
+    }
+  }, [editingIndex, expenses]);
 
   const handleSubmit = () => {
     if (!expenseName || !amount) return;
@@ -14,7 +29,11 @@ function ExpenseForm({ addExpense }) {
       category: category,
     };
 
-    addExpense(newExpense);
+    if (editingIndex !== null) {
+      updateExpense(newExpense);
+    } else {
+      addExpense(newExpense);
+    }
 
     setExpenseName("");
     setAmount("");
@@ -57,7 +76,9 @@ function ExpenseForm({ addExpense }) {
       </select>
 
       <button onClick={handleSubmit}>
-        Add Expense
+        {editingIndex !== null
+          ? "Save Changes"
+          : "Add Expense"}
       </button>
     </div>
   );

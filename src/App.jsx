@@ -31,10 +31,25 @@ function App() {
     );
 
     setExpenses(updatedExpenses);
+
+    if (editingIndex === indexToDelete) {
+      setEditingIndex(null);
+    }
   };
 
   const editExpense = (index) => {
     setEditingIndex(index);
+  };
+
+  const updateExpense = (updatedExpense) => {
+    const updatedExpenses = [...expenses];
+
+    updatedExpenses[editingIndex] =
+      updatedExpense;
+
+    setExpenses(updatedExpenses);
+
+    setEditingIndex(null);
   };
 
   const totalAmount = expenses.reduce(
@@ -48,10 +63,11 @@ function App() {
       <h1>Expense Tracker</h1>
 
       <ExpenseForm
-  addExpense={addExpense}
-  expenses={expenses}
-  editingIndex={editingIndex}
-/>
+        addExpense={addExpense}
+        updateExpense={updateExpense}
+        expenses={expenses}
+        editingIndex={editingIndex}
+      />
 
       <ExpenseList
         expenses={expenses}
