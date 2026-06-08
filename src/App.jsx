@@ -12,6 +12,8 @@ function App() {
       : [];
   });
 
+  const [editingIndex, setEditingIndex] = useState(null);
+
   useEffect(() => {
     localStorage.setItem(
       "expenses",
@@ -31,6 +33,10 @@ function App() {
     setExpenses(updatedExpenses);
   };
 
+  const editExpense = (index) => {
+    setEditingIndex(index);
+  };
+
   const totalAmount = expenses.reduce(
     (total, expense) =>
       total + Number(expense.amount),
@@ -41,11 +47,16 @@ function App() {
     <div className="app-container">
       <h1>Expense Tracker</h1>
 
-      <ExpenseForm addExpense={addExpense} />
+      <ExpenseForm
+  addExpense={addExpense}
+  expenses={expenses}
+  editingIndex={editingIndex}
+/>
 
       <ExpenseList
         expenses={expenses}
         deleteExpense={deleteExpense}
+        editExpense={editExpense}
       />
 
       <h2 className="total">

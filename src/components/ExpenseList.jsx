@@ -1,4 +1,4 @@
-function ExpenseList({ expenses, deleteExpense }) {
+function ExpenseList({ expenses, deleteExpense, editExpense }) {
   return (
     <div>
       <h2>Expenses</h2>
@@ -17,10 +17,16 @@ function ExpenseList({ expenses, deleteExpense }) {
             <p>{expense.category}</p>
 
             <button
-              onClick={() => deleteExpense(index)}
-            >
-              Delete
-            </button>
+  onClick={() => editExpense(index)}
+>
+  Edit
+</button>
+
+<button
+  onClick={() => deleteExpense(index)}
+>
+  Delete
+</button>
           </div>
         ))
       )}
