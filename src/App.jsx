@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ExpenseForm from "./components/ExpenseForm";
 import ExpenseList from "./components/ExpenseList";
 
 function App() {
-  const [expenses, setExpenses] = useState([]);
+  const [expenses, setExpenses] = useState(() => {
+  const savedExpenses =
+    localStorage.getItem("expenses");
+
+  return savedExpenses
+    ? JSON.parse(savedExpenses)
+    : [];
+});
 
   const addExpense = (newExpense) => {
     setExpenses([...expenses, newExpense]);
@@ -17,6 +24,11 @@ function App() {
     setExpenses(updatedExpenses);
   };
 
+  const totalAmount = expenses.reduce(
+    (total, expense) => total + Number(expense.amount),
+    0
+  );
+
   return (
     <div>
       <h1>Expense Tracker</h1>
@@ -27,13 +39,10 @@ function App() {
         expenses={expenses}
         deleteExpense={deleteExpense}
       />
+
+      <h2>Total: ₹{totalAmount}</h2>
     </div>
   );
-  <h2>Total: ₹{totalAmount}</h2>
-  const totalAmount = expenses.reduce(
-  (total, expense) => total + Number(expense.amount),
-  0
-);
 }
 
 export default App;
