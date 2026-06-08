@@ -1,9 +1,22 @@
 import { useState } from "react";
 
-function ExpenseForm() {
+function ExpenseForm( { addExpense}) {
   const [expenseName, setExpenseName] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Food");
+  const handleSubmit = () => {
+  const newExpense = {
+    name: expenseName,
+    amount: amount,
+    category: category,
+  };
+
+  addExpense(newExpense);
+
+  setExpenseName("");
+  setAmount("");
+  setCategory("Food");
+};
 
   return (
     <div>
@@ -40,7 +53,9 @@ function ExpenseForm() {
 
       <br /><br />
 
-      <button>Add Expense</button>
+      <button onClick={handleSubmit}>
+  Add Expense
+</button>
     </div>
   );
 }
