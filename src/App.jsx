@@ -1,5 +1,6 @@
 import { useState } from "react";
-import ExpenseForm from "./components/ExpenseList";
+import ExpenseForm from "./components/ExpenseForm";
+import ExpenseList from "./components/ExpenseList";
 
 function App() {
   const [expenses, setExpenses] = useState([]);
@@ -8,13 +9,24 @@ function App() {
     setExpenses([...expenses, newExpense]);
   };
 
+  const deleteExpense = (indexToDelete) => {
+    const updatedExpenses = expenses.filter(
+      (_, index) => index !== indexToDelete
+    );
+
+    setExpenses(updatedExpenses);
+  };
+
   return (
     <div>
       <h1>Expense Tracker</h1>
 
       <ExpenseForm addExpense={addExpense} />
 
-      <ExpenseList expenses={expenses} />
+      <ExpenseList
+        expenses={expenses}
+        deleteExpense={deleteExpense}
+      />
     </div>
   );
 }
