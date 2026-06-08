@@ -7,12 +7,17 @@ function ExpenseList({ expenses, deleteExpense }) {
         <p>No expenses added yet.</p>
       ) : (
         expenses.map((expense, index) => (
-          <div key={index}>
-            {expense.name} - ₹{expense.amount} - {expense.category}
+          <div key={index} className="expense-card">
+            <p>
+              <strong>{expense.name}</strong>
+            </p>
+
+            <p>₹{expense.amount}</p>
+
+            <p>{expense.category}</p>
 
             <button
               onClick={() => deleteExpense(index)}
-              style={{ marginLeft: "10px" }}
             >
               Delete
             </button>
