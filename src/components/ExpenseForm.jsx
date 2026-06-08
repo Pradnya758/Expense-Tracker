@@ -1,4 +1,10 @@
+import { useState } from "react";
+
 function ExpenseForm() {
+  const [expenseName, setExpenseName] = useState("");
+  const [amount, setAmount] = useState("");
+  const [category, setCategory] = useState("Food");
+
   return (
     <div>
       <h2>Add Expense</h2>
@@ -6,6 +12,8 @@ function ExpenseForm() {
       <input
         type="text"
         placeholder="Expense Name"
+        value={expenseName}
+        onChange={(e) => setExpenseName(e.target.value)}
       />
 
       <br /><br />
@@ -13,11 +21,16 @@ function ExpenseForm() {
       <input
         type="number"
         placeholder="Amount"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
       />
 
       <br /><br />
 
-      <select>
+      <select
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+      >
         <option>Food</option>
         <option>Travel</option>
         <option>Shopping</option>
